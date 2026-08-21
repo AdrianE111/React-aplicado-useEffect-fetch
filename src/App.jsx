@@ -1,8 +1,11 @@
+import { useState } from 'react';
 import Galeria from './components/Galeria.jsx'
-import Categorias from './components/Categorias.jsx' // 👈 Import descomentado
+import Categorias from './components/Categorias.jsx'
 
-// App NO trae datos: COMPONE la pagina montando componentes.
 export default function App() {
+  // Creamos el estado para saber qué categoría eligió el usuario (por defecto: 'todas')
+  const [categoriaActiva, setCategoriaActiva] = useState('todas');
+
   return (
     <main className="app">
       <header className="app__header">
@@ -10,11 +13,14 @@ export default function App() {
         <p className="app__sub">Productos traídos de una API real con <code>fetch</code>.</p>
       </header>
 
-      {/* Aquí montamos tu nuevo componente */}
-      <Categorias />
+      {/* Le pasamos la categoría activa y la función para cambiarla */}
+      <Categorias 
+        categoriaActiva={categoriaActiva} 
+        setCategoriaActiva={setCategoriaActiva} 
+      />
 
-      {/* La galeria ya trae sus datos sola (mirá components/Galeria.jsx) */}
-      <Galeria />
+      {/* Le pasamos la categoría elegida a la galería para que filtre la ropa */}
+      <Galeria categoriaActiva={categoriaActiva} />
 
     </main>
   )

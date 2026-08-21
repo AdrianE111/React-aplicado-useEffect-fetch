@@ -4,7 +4,7 @@ import Tarjeta from './Tarjeta.jsx'
 // La API de la Clase 6, ahora dentro de React. Trae productos reales.
 const API = 'https://fakestoreapi.com/products'
 
-export default function Galeria() {
+export default function Galeria({ categoriaActiva }) { // 👈 1. Recibimos la prop
   // ── ZONA A · estado ── una cara, un estado
   const [productos, setProductos] = useState([])   // los datos (arrancan vacíos)
   const [cargando, setCargando]   = useState(true) // ¿todavía esperando?
@@ -26,9 +26,15 @@ export default function Galeria() {
   if (cargando) return <p className="estado">Cargando productos…</p>
   if (error) return <p className="estado estado--error">No se pudo cargar 😕</p>
 
+  // 👇 2. Filtramos la lista dependiendo del botón seleccionado
+  const productosFiltrados = categoriaActiva === 'todas' 
+    ? productos 
+    : productos.filter((p) => p.category === categoriaActiva)
+
   return (
     <section className="galeria">
-      {productos.map((p) => (
+      {/* 👇 3. Usamos la lista ya filtrada para dibujar las tarjetas */}
+      {productosFiltrados.map((p) => (
         <Tarjeta key={p.id} {...p} />
       ))}
     </section>
