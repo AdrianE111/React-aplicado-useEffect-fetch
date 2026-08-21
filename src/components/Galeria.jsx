@@ -1,0 +1,36 @@
+import { useState, useEffect } from 'react'
+import Tarjeta from './Tarjeta.jsx'
+
+// La API de la Clase 6, ahora dentro de React. Trae productos reales.
+const API = 'https://fakestoreapi.com/products'
+
+export default function Galeria() {
+  // ── ZONA A · estado ── una cara, un estado
+  const [productos, setProductos] = useState([])   // los datos (arrancan vacíos)
+  const [cargando, setCargando]   = useState(true) // ¿todavía esperando?
+  const [error, setError]         = useState(false) // ¿algo falló?
+
+  // ── ZONA B · efecto ── pedir los datos UNA sola vez, al montar
+  useEffect(() => {
+    fetch(API)
+      .then((r) => {
+        if (!r.ok) throw new Error('El servidor respondió mal')
+        return r.json()                 // el texto JSON → datos de JS
+      })
+      .then((data) => setProductos(data))   // llegaron → al estado
+      .catch(() => setError(true))          // falló → cara de error
+      .finally(() => setCargando(false))    // pase lo que pase → dejá de cargar
+  }, []) // [] = una sola vez
+
+  // ── ZONA C · las 3 caras ── una guarda por cara
+  if (cargando) return <p className="estado">Cargando productos…</p>
+  if (error) return <p className="estado estado--error">No se pudo cargar 😕</p>
+
+  return (
+    <section className="galeria">
+      {productos.map((p) => (
+        <Tarjeta key={p.id} {...p} />
+      ))}
+    </section>
+  )
+}

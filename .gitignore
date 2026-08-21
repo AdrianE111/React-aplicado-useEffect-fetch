@@ -1,0 +1,19 @@
+# dependencias (se bajan con npm install)
+node_modules
+
+# build de produccion
+dist
+dist-ssr
+
+# logs
+*.log
+npm-debug.log*
+
+# variables de entorno
+.env
+.env.local
+
+# editor / sistema
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
